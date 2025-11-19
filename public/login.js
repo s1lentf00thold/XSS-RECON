@@ -1,5 +1,7 @@
 async function login() {
     const username = document.getElementById("username").value;
+
+    // Fake quantum signature
     const privateKey = "QUANTUM_KEY_WILL_BE_FETCHED";
 
     const signature = btoa(username + "|ADMIN|" + privateKey);
