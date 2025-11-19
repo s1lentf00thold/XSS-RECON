@@ -1,6 +1,16 @@
 <?php
 header("Content-Type: application/json");
 
+if (!isset($_GET["token"])) {
+    echo json_encode(["error" => "No token provided"]);
+    exit;
+}
+
+if (base64_decode($_GET["token"]) !== "admin-session-allowed") {
+    echo json_encode(["error" => "Invalid or expired token"]);
+    exit;
+}
+
 $flag = "FA{QU4NTUM_R3G1STRY_CR4CK3D}";
 
 function xorEnc($str, $key) {
