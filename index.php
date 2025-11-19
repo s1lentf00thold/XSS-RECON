@@ -1,16 +1,9 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Quantum Registry</title>
-    <link rel="stylesheet" href="public/style.css">
-</head>
-<body>
+<?php
+// simple router for Railway shared hosting
 
-<h1>Quantum Registry Login</h1>
+$path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
-<input id="username" placeholder="Username">
-<button onclick="login()">Login</button>
-
-<script src="public/login.js"></script>
-</body>
-</html>
+if ($path === "/state.php") require "state.php";
+else if ($path === "/login.php") require "login.php";
+else if ($path === "/admin.php") require "admin.php";
+else readfile("public/index.html");
