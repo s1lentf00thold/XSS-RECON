@@ -1,33 +1,38 @@
 <?php
 header("Content-Type: application/json");
 
-// require ?token=xxxxx
+// Require GET parameter
 if (!isset($_GET["token"])) {
     echo json_encode(["error" => "No token provided"]);
     exit;
 }
 
-$raw = base64_decode($_GET["token"]);
-if (!$raw || strpos($raw, "|") === false) {
+$token = $_GET["token"];
+
+// Try to decode base64
+$decoded = base64_decode($token, true);
+
+if (!$decoded || !str_contains($decoded, "|")) {
     echo json_encode(["error" => "Invalid token format"]);
     exit;
 }
 
-list($role, $expiry) = explode("|", $raw);
+// split token into parts
+list($session, $expiry) = explode("|", $decoded, 2);
 
-// Must be admin
-if ($role !== "admin") {
-    echo json_encode(["error" => "Invalid role"]);
-    exit;
-}
-
-// Must NOT be expired
+// Check expiry
 if (time() > intval($expiry)) {
     echo json_encode(["error" => "Token expired"]);
     exit;
 }
 
-// If valid — calculate encoded flag
+// Must begin with "admin-session-"
+if (!str_starts_with($session, "admin-session-")) {
+    echo json_encode(["error" => "Invalid session token"]);
+    exit;
+}
+
+// Now give encoded flag
 $flag = "FA{QU4NTUM_R3G1STRY_CR4CK3D}";
 
 function xorEnc($str, $key) {
@@ -42,7 +47,5 @@ $encoded = base64_encode(str_rot13(xorEnc($flag, 0x3A)));
 
 echo json_encode([
     "admin" => true,
-    "expires_in" => $expiry - time(),
     "encoded_flag" => $encoded
 ]);
-?>
