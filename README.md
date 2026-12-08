@@ -1,38 +1,34 @@
-XSSRecon
-This is a simple Python script designed to test for Cross-Site Scripting (XSS) vulnerabilities in a specific URL. It works by injecting common XSS payloads and checking whether they are successfully executed on the target page.
+## XSSRecon
 
-How It Works
-The script follows these steps to test a URL for XSS vulnerabilities:
+XSSRecon is a lightweight Python-based tool developed to identify potential Cross-Site Scripting (XSS) vulnerabilities in web applications. It works by testing a target URL with a collection of commonly used XSS payloads and analyzing the responses to identify possible injection points.
 
-The user enters the target URL.
+Working Process
 
-The script loads a list of common XSS payloads from a text file.
+The tool performs the following operations during an XSS scan:
 
-For each payload, the script injects it into the URL and sends a GET request.
+The user provides the URL of the website they want to test.
+A predefined collection of XSS payloads is loaded from an external text file.
+Each payload is added to the target URL, and an HTTP GET request is sent using Python's requests library.
+The tool examines the server's response to check whether the injected payload appears to be reflected.
+Once all payloads have been tested, the results are displayed, allowing the user to save the identified payloads into a separate file.
+Installation and Usage
 
-If the payload is successfully executed on the page, the script marks it as successful.
+Follow these steps to get started with XSSRecon:
 
-After completing the tests, the script displays the successful XSS payloads and asks the user whether they want to save them to a file.
-
-Usage
-Clone the repository to your local environment.
-
-Open a terminal and navigate to the script's directory.
-
-Run the script using the following command:
-
-
+Download or clone the project repository to your local machine.
+Open a terminal and move into the project folder.
+Install the required Python dependency.
+Start the program by running:
 ```
 python3 xsstest.py
 ```
-When prompted, enter the target URL.
+Enter the website URL when the program requests it.
+The tool will begin testing the supplied URL and display the results after completing the scan.
+Dependencies
 
-The script will automatically test the URL for potential XSS vulnerabilities and display the results.
+XSSRecon uses the Python requests package to communicate with web servers and send HTTP requests.
 
-Requirements
-The script requires the Python requests library to send HTTP requests.
-
-Install it using:
+Install the required package with:
 
 ```
 pip install requests
