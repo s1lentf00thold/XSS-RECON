@@ -1,30 +1,39 @@
+XSSRecon
+This is a simple Python script designed to test for Cross-Site Scripting (XSS) vulnerabilities in a specific URL. It works by injecting common XSS payloads and checking whether they are successfully executed on the target page.
 
-# XSSRecon
+How It Works
+The script follows these steps to test a URL for XSS vulnerabilities:
 
-Este é um script Python simples para testar vulnerabilidades de XSS (Cross-Site Scripting) em uma URL específica. Ele faz isso injetando payloads XSS comuns e verificando se eles são executados com sucesso na página alvo.
+The user enters the target URL.
 
-## Funcionamento
+The script loads a list of common XSS payloads from a text file.
 
-O script segue estes passos para testar uma URL em busca de vulnerabilidades de XSS:
+For each payload, the script injects it into the URL and sends a GET request.
 
-1. O usuário insere a URL alvo.
-2. O script carrega uma lista de payloads XSS comuns de um arquivo de texto.
-3. Para cada payload, o script injeta o payload na URL e faz uma solicitação GET.
-4. Se o payload for executado com sucesso na página, o script o marca como bem-sucedido.
-5. No final do teste, o script exibe os payloads XSS bem-sucedidos e pergunta ao usuário se deseja salvá-los em um arquivo.
+If the payload is successfully executed on the page, the script marks it as successful.
 
-## Modo de Uso
+After completing the tests, the script displays the successful XSS payloads and asks the user whether they want to save them to a file.
 
-1. Clone o repositório para o seu ambiente local.
-2. Abra um terminal e navegue até o diretório do script.
-3. Execute o script usando o comando `python3 xsstest.py`.
-4. Quando solicitado, insira a URL alvo.
-5. O script testará automaticamente a URL em busca de vulnerabilidades de XSS e exibirá os resultados.
+Usage
+Clone the repository to your local environment.
 
-## Requisitos
+Open a terminal and navigate to the script's directory.
 
-O script requer a biblioteca `requests` para fazer solicitações HTTP. Você pode instalá-lo executando o comando `pip install requests`.
+Run the script using the following command:
 
-## Como Contribuir
 
-Se você encontrar algum problema ou tiver sugestões de melhorias, sinta-se à vontade para abrir uma issue ou enviar um pull request. Seu feedback é bem-vindo!
+```
+python3 xsstest.py
+```
+When prompted, enter the target URL.
+
+The script will automatically test the URL for potential XSS vulnerabilities and display the results.
+
+Requirements
+The script requires the Python requests library to send HTTP requests.
+
+Install it using:
+
+```
+pip install requests
+```
